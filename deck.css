@@ -155,3 +155,31 @@ svg{display:block}
 .dots button{width:8px;height:8px;border-radius:50%;border:0;background:var(--line);padding:0;transition:transform .2s,background .2s}
 .dots button.on{background:var(--teal);transform:scale(1.4)}
 .dots button.seen{background:var(--mint2)}
+
+/* nu / straks */
+.ns{display:grid;gap:12px}
+@media(min-width:900px){.ns{grid-template-columns:1fr 1fr}}
+.ns-col{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:10px;align-content:start}
+.ns-col.new{background:var(--teal);color:#fff;border-color:transparent}
+.ns-col small{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:2px}
+.ns-col.new small{color:#9fd9c2}
+.ns-item{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.4}
+.ns-col.new .ns-item{color:#eaf7f1}
+.ns-item .ck{width:20px;height:20px;margin-top:1px}
+.tile.hl{background:var(--soft);border-color:#cfe8de}
+/* rekenvoorbeeld */
+.calc{display:grid;gap:14px}
+@media(min-width:900px){.calc{grid-template-columns:1fr 1fr;gap:24px;align-items:start}}
+.calc-in{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;gap:6px}
+.calc-in label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;font-weight:600;color:var(--muted);margin-top:10px}
+.calc-in label b{font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.calc-in input[type=range]{width:100%;accent-color:var(--teal2);height:28px;margin:0}
+.calc-out{display:grid;gap:10px}
+.co{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 22px}
+.co small{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.co b{display:block;font-size:clamp(30px,4.5vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.co span{font-size:13px;color:var(--muted)}
+.co.hl{background:var(--teal);color:#fff;border-color:transparent}
+.co.hl small{color:#9fd9c2}.co.hl span{color:#cdeee2}
+.sys+.lead{margin-top:-6px}
+@media(max-width:600px){.dots{gap:5px}.dots button{width:6px;height:6px}}

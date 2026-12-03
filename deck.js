@@ -23,7 +23,13 @@ const G={
   build:'<path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/>',
   code:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
   scale:'<path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/>',
-  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+  moon:'<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>',
+  spark:'<path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/>',
+  star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+  refresh:'<path d="M20 12a8 8 0 0 1-14.5 4.6M4 12a8 8 0 0 1 14.5-4.6"/><path d="M20 4v4h-4M4 20v-4h4"/>',
+  home:'<path d="M3 10.5L12 3l9 7.5V21H3z"/><path d="M9 21v-7h6v7"/>',
+  car:'<path d="M5 16l1.5-5h11L19 16"/><rect x="3" y="12" width="18" height="6" rx="2"/><circle cx="7.5" cy="18" r="1.5"/><circle cx="16.5" cy="18" r="1.5"/>'
 };
 document.querySelectorAll('i.ico[data-i]').forEach((el,i)=>{const fill=el.dataset.fill||(i%2?'#0b5a56':'#1f9f86');el.outerHTML=`<svg class="ico" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="${fill}"/><g transform="translate(9.5 9.5) scale(0.875)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${G[el.dataset.i]||''}</g></svg>`});
 document.querySelectorAll('i.ck').forEach(el=>{const ok=el.classList.contains('ok');el.outerHTML=ok?'<svg class="ck" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#dff2ea"/><path d="M6 10.2l2.6 2.6L14.2 7.2" fill="none" stroke="#0b6b64" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>':'<svg class="ck" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#fbe7e5"/><path d="M7 7l6 6M13 7l-6 6" fill="none" stroke="#b4372f" stroke-width="2.2" stroke-linecap="round"/></svg>'});
@@ -58,6 +64,12 @@ stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].
 stage.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5){go(cur+(dx<0?1:-1))}tx=ty=null},{passive:true});
 $('#fs').onclick=()=>{const d=document.documentElement;if(!document.fullscreenElement){(d.requestFullscreen||d.webkitRequestFullscreen||function(){}).call(d)}else{(document.exitFullscreen||document.webkitExitFullscreen||function(){}).call(document)}};
 window.addEventListener('resize',fit);
+/* personalisatie */
+if(window.BRAND){BRAND.apply();if(BRAND.set)document.title='Voorstel voor '+BRAND.raw.rijschool+' · Minterest';document.querySelectorAll('iframe[data-src]').forEach(f=>f.dataset.src=f.dataset.src+BRAND.query)}
 const start=Math.min(n-1,Math.max(0,(parseInt(location.hash.slice(1))||1)-1));
 go(start);
+/* rekenvoorbeeld */
+(function(){const g=id=>document.getElementById(id);if(!g('cPrice'))return;const eur=n=>'€ '+Math.round(n).toLocaleString('nl-NL');
+function up(){const p=+g('cPrice').value,e=+g('cEmpty').value,nw=+g('cNew').value,pk=+g('cPkg').value;g('cPriceV').textContent=eur(p);g('cEmptyV').textContent=e;g('cNewV').textContent=nw;g('cPkgV').textContent=eur(pk);g('oEmpty').textContent=eur(46*e*p);g('oNew').textContent=eur(12*nw*pk)}
+['cPrice','cEmpty','cNew','cPkg'].forEach(id=>g(id).addEventListener('input',up));up()})();
 })();
